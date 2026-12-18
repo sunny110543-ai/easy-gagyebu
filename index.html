@@ -452,7 +452,7 @@ function drawStat(m,o){
   let h="";
   if(arr.length&&by[arr[0]]){const top=arr[0],pv0=new Date(ym.getFullYear(),ym.getMonth()-1,1),pkk=key(pv0);let pv=0;
     S.items.forEach(x=>{if(x.t==="out"&&x.c===top&&pk(x.d)===pkk)pv+=x.a});
-    h+=`<div class="ins"><span class="emo">${emo({t:"out",c:top})}</span><p>이번 달엔 <b>${esc(top)}</b>에 가장 많이 썼어요. 쓴 돈의 ${Math.round(by[top]/o*100)}%예요.${pv?` 지난달보다 ${by[top]>=pv?won(by[top]-pv)+" 더":won(pv-by[top])+" 덜"} 썼어요.`:""}</p></div>`}
+    h+=`<div class="ins"><span class="emo">${emo({t:"out",c:top})}</span><p>이번 달엔 <b>${esc(top)}</b>에 가장 많이 썼어요. 쓴 돈의 ${Math.round(by[top]/o*100)}%예요.${pv?(by[top]===pv?" 지난달과 똑같이 썼어요.":` 지난달보다 ${by[top]>pv?won(by[top]-pv)+" 더":won(pv-by[top])+" 덜"} 썼어요.`):""}</p></div>`}
   const pm={};m.forEach(x=>{if(x.t==="out"&&x.p)pm[x.p]=(pm[x.p]||0)+x.a});
   if(Object.keys(pm).length)h+="<div class='cat'><div class='r'><b>💳 결제 수단별</b></div>"+Object.keys(pm).map(p=>`<div class='r2'><span>${esc(p)}</span><b>${won(pm[p])}</b></div>`).join("")+"</div>";
   if(!arr.length)h+=empty("쓴 돈이 없어요","기록하면 많이 쓴 항목부터 보여 드려요.");
